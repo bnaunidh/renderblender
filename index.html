@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Renderblender</title>
+<meta name="description" content="Renderblender is a canvas for Minecraft thumbnails: real textures, your own skin, 3D worlds and poses you drag into place.">
+<style>
+:root{--bg:#0E0E0D;--ink:#F3F3F0;--sub:#A6A6A1;--mute:#6C6C68;--line:#232322;--card:#161615;--blue:#0C8CE9;--yellow:#FFD23F;--accent:#F24E1E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:22px;padding:18px 26px;font-size:15px;background:linear-gradient(var(--bg) 45%,rgba(14,14,13,0))}
+nav .brand{font-weight:500;display:flex;align-items:center;gap:9px}
+nav .brand i{width:16px;height:16px;display:inline-block;background:conic-gradient(from 90deg,var(--yellow) 0 25%,#7CC24A 0 50%,var(--blue) 0 75%,var(--accent) 0);border-radius:3px;image-rendering:pixelated}
+nav a.l{color:var(--mute);transition:color .15s}nav a.l:hover{color:var(--ink)}
+nav .sp{flex:1}
+nav .cta{color:var(--bg);background:var(--ink);border-radius:7px;padding:4px 12px;font-weight:500}
+/* hero: a slice of the editor canvas */
+.hero{position:relative;min-height:100vh;display:grid;place-items:center;padding:130px 24px 90px;overflow:hidden}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 30%,transparent 78%);-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 48%,#000 30%,transparent 78%)}
+.stage{position:relative;text-align:center}
+h1{margin:0;font-weight:300;font-size:clamp(44px,7.4vw,124px);line-height:1.06;letter-spacing:-.03em}
+h1 .ln{display:block}
+.sel{position:relative;display:inline-block;padding:0 .08em}
+.sel .box{position:absolute;inset:.06em -.02em .02em;border:2px solid var(--blue);pointer-events:none;animation:pop .7s .2s both cubic-bezier(.2,.8,.2,1.2)}
+.sel .h{position:absolute;width:12px;height:12px;background:#fff;border:2px solid var(--blue)}
+.sel .h.a{left:-7px;top:-7px}.sel .h.b{right:-7px;top:-7px}.sel .h.c{right:-7px;bottom:-7px}.sel .h.d{left:-7px;bottom:-7px}
+.sel .rot{position:absolute;left:50%;top:-34px;width:2px;height:26px;background:var(--blue);transform:translateX(-50%)}
+.sel .rot::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--blue);transform:translateX(-50%)}
+.sel .dim{position:absolute;left:50%;bottom:-36px;transform:translateX(-50%);background:var(--blue);color:#fff;font:500 13px/22px -apple-system,sans-serif;letter-spacing:0;padding:0 8px;border-radius:4px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@keyframes pop{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:none}}
+.px{display:inline-block;height:.74em;vertical-align:-.02em;margin-left:.06em}
+.px svg{height:100%;width:auto;display:block;overflow:visible}
+.cursor{position:absolute;left:0;top:0;pointer-events:none;z-index:3;transition:transform 1.6s cubic-bezier(.45,.05,.25,1)}
+.cursor svg{display:block;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.tagname{position:absolute;left:18px;top:20px;background:rgba(0,0,0,.55);padding:3px 6px 4px;white-space:nowrap;line-height:0}
+.lede{max-width:560px;margin:46px auto 0;color:var(--sub);font-size:18px;line-height:30px}
+.ctas{margin-top:34px;display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:8px;padding:9px 18px;font-weight:500;font-size:16px;border:1px solid var(--line);color:var(--ink);transition:border-color .15s,background .15s}
+.btn:hover{border-color:#3a3a38}
+.btn.main{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.main:hover{background:#fff}
+/* swipe deck */
+.swipe{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:40px 0 30px;cursor:grab;user-select:none;-webkit-user-select:none}
+.swipe::-webkit-scrollbar{display:none}
+.swipe.dragging{cursor:grabbing;scroll-snap-type:none}
+.track{display:flex;gap:clamp(18px,3vw,40px);padding:0 calc(50vw - min(31vw,330px))}
+.card{position:relative;flex:0 0 min(62vw,660px);aspect-ratio:16/9;border-radius:14px;overflow:hidden;scroll-snap-align:center;box-shadow:0 30px 70px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.07);will-change:transform}
+.card img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.card .lab{position:absolute;left:12px;bottom:10px;background:rgba(0,0,0,.6);color:#fff;font-size:12px;line-height:20px;padding:0 8px;border-radius:4px;opacity:0;transition:opacity .2s}
+.card:hover .lab{opacity:1}
+.swipe-hint{text-align:center;color:var(--mute);font-size:13px;margin:0 0 30px}
+/* sections */
+section{max-width:960px;margin:0 auto;padding:0 24px}
+.kicker{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:120px 0 14px}
+.big{font-weight:300;font-size:clamp(30px,4vw,52px);line-height:1.12;letter-spacing:-.025em;margin:0 0 44px;max-width:800px}
+.big b{font-weight:400;color:var(--yellow)}
+/* "what's inside" drawn as the editor's layers panel */
+.panel{border:1px solid var(--line);border-radius:12px;background:var(--card);overflow:hidden}
+.panel .top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;color:var(--mute)}
+.panel .top b{color:var(--ink);font-weight:500}
+.panel .top .dots{display:flex;gap:6px}.panel .top .dots i{width:10px;height:10px;border-radius:50%;background:#2c2c2a}
+.rows{display:grid;grid-template-columns:1fr 1fr}
+.r{display:flex;gap:14px;padding:16px;border-bottom:1px solid var(--line);align-items:flex-start;transition:background .15s}
+.r:nth-child(odd){border-right:1px solid var(--line)}
+.r:hover{background:#1c1c1a}
+.r .ic{flex:none;width:30px;height:30px;border-radius:7px;display:grid;place-items:center;background:#232321;font-size:15px}
+.r b{display:block;font-weight:500;font-size:15px;line-height:22px}
+.r span{color:var(--sub);font-size:15px;line-height:23px}
+.r.on{background:rgba(12,140,233,.10)}
+.r.on b{color:#69B8F5}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.step{border:1px solid var(--line);border-radius:12px;padding:18px 16px;background:var(--card)}
+.step em{font-style:normal;font:12px ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--mute)}
+.step b{display:block;font-weight:500;margin:8px 0 4px}
+.step span{color:var(--sub);font-size:15px;line-height:23px}
+.qa{border-top:1px solid var(--line)}
+.qa details{border-bottom:1px solid var(--line);padding:18px 0}
+.qa summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;font-weight:500}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary::after{content:'+';color:var(--mute);font-weight:300;font-size:20px}
+.qa details[open] summary::after{content:'–'}
+.qa p{color:var(--sub);margin:10px 0 0}
+.end{text-align:center;padding:160px 24px 120px;position:relative}
+.end h2{font-weight:300;font-size:clamp(38px,6vw,88px);line-height:1.05;letter-spacing:-.03em;margin:0 0 36px}
+footer{max-width:960px;margin:0 auto;padding:28px 24px 48px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--mute);display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media (max-width:820px){.rows{grid-template-columns:1fr}.r:nth-child(odd){border-right:0}.steps{grid-template-columns:1fr 1fr}nav{gap:14px;padding:14px 16px;font-size:14px}nav .hide-s{display:none}.card{flex-basis:82vw}.track{padding:0 9vw}.sel .dim{font-size:11px}}
+@media (prefers-reduced-motion:reduce){.cursor{transition:none}.sel .box{animation:none}}
+</style>
+<link rel="stylesheet" href="rb-mobile.css">
+</head>
+<body>
+<nav>
+  <a class="brand" href="index.html"><i></i>Renderblender</a>
+  <a class="l hide-s" href="files.html">Files</a>
+  <a class="l hide-s" href="guide.html">Guide</a>
+  <span class="sp"></span>
+  <span id="acct"><a class="l" href="signin.html">Sign in</a>&nbsp;&nbsp;&nbsp;&nbsp;<a class="cta" href="signup.html">Get started</a></span>
+</nav>
+
+<div class="hero">
+  <div class="grid" aria-hidden="true"></div>
+  <div class="stage" id="stage">
+    <h1>
+      <span class="ln">Make <span class="sel" id="sel">thumbnails<span class="box" aria-hidden="true"><span class="h a"></span><span class="h b"></span><span class="h c"></span><span class="h d"></span><span class="rot"></span><span class="dim" id="dim">1280 × 720</span></span></span></span>
+      <span class="ln">that look like</span>
+      <span class="ln">the <span class="px" id="pxGame" aria-label="game"></span></span>
+    </h1>
+    <p class="lede">A canvas for Minecraft thumbnails. Real textures from your game, your own skin on a character you pose by dragging, and 3D worlds you can turn to any angle.</p>
+    <div class="ctas"><a class="btn main" id="ctaMain" href="signup.html">Start free</a><a class="btn" href="guide.html">See how it works</a></div>
+    <div class="cursor" id="cur" aria-hidden="true"><svg width="18" height="22" viewBox="0 0 18 22"><path d="M1 1l15 11-6.5 1.2L13 20l-3 1.4-3.4-6.8L1 18z" fill="#FFD23F" stroke="#0E0E0D" stroke-width="1.3"/></svg><span class="tagname" id="tagname"></span></div>
+  </div>
+</div>
+
+<div class="swipe" id="swipe" aria-label="Thumbnails made in Renderblender. Drag or swipe.">
+  <div class="track">
+    <a class="card" href="signup.html"><img src="img/manhunt.jpg" alt="A manhunt thumbnail: a speedrunner chased by four hunters." draggable="false" onerror="this.parentNode.remove()"><span class="lab">Manhunt template</span></a>
+    <a class="card" href="signup.html"><img src="img/army.jpg" alt="A thumbnail of a prisoner surrounded by purple enchanted knights and swirls." draggable="false"><span class="lab">Army template</span></a>
+    <a class="card" href="signup.html"><img src="img/apocalypse.jpg" alt="A thumbnail of a burning wasteland with fighters lit by fire." draggable="false"><span class="lab">Apocalypse template</span></a>
+    <a class="card" href="signup.html"><img src="img/hero.jpg" alt="A plains thumbnail: a character in diamond armour and the words I beat Minecraft?!" draggable="false"><span class="lab">Plains world</span></a>
+    <a class="card" href="signup.html"><img src="img/nether.jpg" alt="A Nether thumbnail: a character in netherite armour and the words Nether only." draggable="false"><span class="lab">The Nether</span></a>
+    <a class="card" href="signup.html"><img src="img/split.jpg" alt="A three-way split thumbnail: plains, Nether and End side by side." draggable="false" onerror="this.parentNode.remove()"><span class="lab">Split in three</span></a>
+    <a class="card" href="signup.html"><img src="img/cave.jpg" alt="A cave thumbnail: a shocked character, a diamond ore block and the words 1 in a million." draggable="false"><span class="lab">Torch-lit cave</span></a>
+    <a class="card" href="signup.html"><img src="img/night.jpg" alt="A night thumbnail: the words Day 100 above a row of hearts." draggable="false"><span class="lab">Night</span></a>
+  </div>
+</div>
+<p class="swipe-hint">Drag or swipe</p>
+
+<section>
+  <p class="kicker">What's inside</p>
+  <p class="big">Everything a thumbnail needs, laid out like <b>a design tool</b> instead of a form.</p>
+  <div class="panel">
+    <div class="top"><span class="dots"><i></i><i></i><i></i></span><b>Layers</b><span>12 items</span></div>
+    <div class="rows" id="rows">
+      <div class="r"><span class="ic">◼︎</span><div><b>Real textures</b><span>Blocks, items, skins, armour, hearts and the font, taken from the Minecraft on your computer.</span></div></div>
+      <div class="r"><span class="ic">⛰</span><div><b>3D worlds</b><span>Plains to the End, with real Minecraft lighting. Turn, tilt and roll new worlds.</span></div></div>
+      <div class="r"><span class="ic">☺︎</span><div><b>Your skin</b><span>Type a username or drop in a skin file, slim arms and HD skins included.</span></div></div>
+      <div class="r"><span class="ic">✦</span><div><b>Drag to pose</b><span>Grab a hand and move it. Sliders for the fine stuff.</span></div></div>
+      <div class="r"><span class="ic">⚔︎</span><div><b>Gear in both hands</b><span>Armour piece by piece, shields, enchant glint, bows mid-draw.</span></div></div>
+      <div class="r"><span class="ic">☀︎</span><div><b>Lighting</b><span>Drag a sun around your character. Rim lights, glow, bloom, mood presets.</span></div></div>
+      <div class="r"><span class="ic">◧</span><div><b>Splits</b><span>Cut the frame in two, three or four, each part its own world.</span></div></div>
+      <div class="r"><span class="ic">▤</span><div><b>Smart guides</b><span>Snap to edges and centres, see pixel distances, group and stack.</span></div></div>
+      <div class="r"><span class="ic">▣</span><div><b>Templates</b><span>Manhunt, Day 100, key art, profile pictures and more.</span></div></div>
+      <div class="r"><span class="ic">◐</span><div><b>Every size</b><span>YouTube, Shorts, Reels, TikTok and Instagram in one design.</span></div></div>
+      <div class="r"><span class="ic">▦</span><div><b>Your files</b><span>Saved as you go, with a file browser to find them again.</span></div></div>
+      <div class="r"><span class="ic">⤓</span><div><b>Export</b><span>PNG, JPG or layered PSD, up to 4K.</span></div></div>
+    </div>
+  </div>
+
+  <p class="kicker">How it works</p>
+  <p class="big">From a blank frame to a finished thumbnail in about <b>a minute</b>.</p>
+  <div class="steps">
+    <div class="step"><em>01</em><b>Pick a world</b><span>Or a template, a photo, or a 360° image.</span></div>
+    <div class="step"><em>02</em><b>Put yourself in</b><span>Your username or your skin file.</span></div>
+    <div class="step"><em>03</em><b>Pose and gear up</b><span>Drag the dots, add armour and items.</span></div>
+    <div class="step"><em>04</em><b>Say something</b><span>Big text in a thumbnail font or the Minecraft font.</span></div>
+    <div class="step"><em>05</em><b>Export</b><span>A PNG the size YouTube wants.</span></div>
+  </div>
+
+  <p class="kicker">Questions</p>
+  <div class="qa">
+    <details><summary>Is it free?</summary><p>Yes. Everything you need is free, every control and 4K export included. A Pro plan will add extras later, and it never takes anything away from Free.</p></details>
+    <details><summary>Where do the textures come from?</summary><p>Out of the box the editor uses free community textures (Pixel Perfection, CC BY-SA 4.0). For the real look, pick your own Minecraft game file (the .jar) and Renderblender reads the blocks, items, mobs, skins and font from it, right in your browser. Nothing is uploaded, and it's remembered after that.</p></details>
+    <details><summary>Where are my account and files kept?</summary><p>In your browser, on this computer. Use Download in the editor or Backup on your account page to keep a copy.</p></details>
+    <details><summary>Can I use the thumbnails on YouTube?</summary><p>Yes. Minecraft's usage guidelines let creators use screenshots and art from the game in their videos.</p></details>
+  </div>
+</section>
+
+<div class="end">
+  <h2>Your next thumbnail<br>starts on a blank canvas.</h2>
+  <div class="ctas"><a class="btn main" id="ctaEnd" href="signup.html">Start free</a><a class="btn" href="signin.html">Sign in</a></div>
+</div>
+
+<footer>
+  <span>Renderblender, made by thankdapro. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer and credits</a></span>
+  <span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft® is a trademark of Mojang Studios.</span>
+</footer>
+
+<script src="rb-store.js"></script>
+<script>
+// a tiny pixel font (works offline) for "game" and the cursor's name tag
+const G={a:['00000','00000','01110','00001','01111','10001','01111'],e:['00000','00000','01110','10001','11111','10000','01110'],g:['00000','00000','01111','10001','10001','10001','01111','00001','11110'],m:['00000','00000','11010','10101','10101','10001','10001'],h:['10000','10000','10110','11001','10001','10001','10001'],k:['10000','10000','10010','10100','11000','10100','10010'],n:['00000','00000','10110','11001','10001','10001','10001'],t:['01000','01000','11110','01000','01000','01001','00110'],d:['00001','00001','01101','10011','10001','10001','01111'],p:['00000','00000','11110','10001','11110','10000','10000'],r:['00000','00000','10110','11001','10000','10000','10000'],o:['00000','00000','01110','10001','10001','10001','01110']};
+function pixelWord(w,color,shadow){let x=0,r='',sh='',rows=7;for(const ch of w){const g=G[ch];if(!g){x+=4;continue;}g.forEach((row,y)=>[...row].forEach((b,i)=>{if(b==='1'){r+=`<rect x="${x+i}" y="${y}" width="1.02" height="1.02"/>`;if(shadow)sh+=`<rect x="${x+i+.6}" y="${y+.6}" width="1.02" height="1.02"/>`;}}));rows=Math.max(rows,g.length);x+=Math.max(...g.map(row=>row.lastIndexOf('1')))+2;}
+  return`<svg data-rows="${rows}" viewBox="0 0 ${x-1+(shadow?.6:0)} ${rows+(shadow?.6:0)}" shape-rendering="crispEdges" aria-hidden="true">${shadow?`<g fill="${shadow}">${sh}</g>`:''}<g fill="${color}">${r}</g></svg>`;}
+const pg=document.getElementById('pxGame');pg.innerHTML=pixelWord('game','#FFD23F','#6B4D00');pg.style.cssText='height:.95em;vertical-align:-.235em';
+const tn=document.getElementById('tagname');tn.innerHTML=pixelWord('thankdapro','#FFFFFF');tn.firstChild.style.cssText='height:11px;width:auto;display:block';
+// the cursor wanders between words; the selection follows its size
+(()=>{const cur=document.getElementById('cur'),stage=document.getElementById('stage'),sel=document.getElementById('sel'),dim=document.getElementById('dim');
+  const spots=()=>{const s=stage.getBoundingClientRect(),r=sel.getBoundingClientRect(),g=document.getElementById('pxGame').getBoundingClientRect();return[[r.right-s.left-6,r.bottom-s.top-4],[g.right-s.left+10,g.top-s.top+g.height*.3],[r.left-s.left+r.width*.5,r.top-s.top-40],[s.width*.86,s.height*.22]];};
+  let i=0;const step=()=>{const p=spots()[i%4];cur.style.transform=`translate(${p[0]}px,${p[1]}px)`;i++;};step();setInterval(step,2600);
+  const sizes=['1280 × 720','1080 × 1080','1920 × 1080'];let k=0;setInterval(()=>{k=(k+1)%3;dim.textContent=sizes[k];},2600);})();
+// layers panel: hovering a row selects it, like the editor
+(()=>{const rows=[...document.querySelectorAll('.r')];let n=0;const tick=()=>{rows.forEach((r,j)=>r.classList.toggle('on',j===n%rows.length));n++;};tick();const t=setInterval(tick,1800);rows.forEach((r,j)=>r.addEventListener('mouseenter',()=>{clearInterval(t);rows.forEach((x,q)=>x.classList.toggle('on',q===j));}));})();
+// swipeable thumbnails
+(()=>{const sw=document.getElementById('swipe'),cards=()=>[...sw.querySelectorAll('.card')];let down=null,moved=0;
+  const tilt=()=>{const mid=sw.getBoundingClientRect().left+sw.clientWidth/2;cards().forEach(c=>{const r=c.getBoundingClientRect(),o=(r.left+r.width/2-mid)/r.width,a=Math.min(Math.abs(o),1.4);c.style.transform=`perspective(1400px) rotateY(${-o*14}deg) rotate(${o*4}deg) scale(${1-a*.1}) translateY(${a*18}px)`;c.style.opacity=String(1-Math.min(a,1.2)*.35);c.style.zIndex=String(10-Math.round(a*5));});};
+  sw.addEventListener('scroll',()=>requestAnimationFrame(tilt),{passive:true});addEventListener('resize',tilt);
+  sw.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse')return;down={x:e.clientX,s:sw.scrollLeft};moved=0;sw.classList.add('dragging');sw.setPointerCapture(e.pointerId);});
+  sw.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-down.x;moved=Math.max(moved,Math.abs(dx));sw.scrollLeft=down.s-dx;});
+  const up=()=>{if(!down)return;down=null;sw.classList.remove('dragging');const mid=sw.scrollLeft+sw.clientWidth/2;let best=null,bd=1e9;for(const c of cards()){const d=Math.abs(c.offsetLeft+c.offsetWidth/2-mid);if(d<bd){bd=d;best=c;}}if(best)sw.scrollTo({left:best.offsetLeft+best.offsetWidth/2-sw.clientWidth/2,behavior:'smooth'});};
+  sw.addEventListener('pointerup',up);sw.addEventListener('pointercancel',up);sw.addEventListener('click',e=>{if(moved>6){e.preventDefault();e.stopPropagation();}},true);
+  requestAnimationFrame(()=>{const c=cards()[1];if(c)sw.scrollLeft=c.offsetLeft+c.offsetWidth/2-sw.clientWidth/2;tilt();});})();
+// signed in? go to your files
+RB.currentUser().then(u=>{if(!u)return;document.getElementById('acct').innerHTML='<a class="cta" href="files.html">Your files</a>';for(const id of['ctaMain','ctaEnd']){const a=document.getElementById(id);a.href='files.html';a.textContent='Go to your files';}
+  const n=(u.mcname||u.name||'').toLowerCase().replace(/[^a-z]/g,'');if(n){const tn=document.getElementById('tagname');tn.innerHTML=pixelWord(n.split('').filter(c=>G[c]).join('')||'thankdapro','#FFFFFF');tn.firstChild.style.cssText='height:11px;width:auto;display:block';}}).catch(()=>{});
+</script>
+</body>
+</html>

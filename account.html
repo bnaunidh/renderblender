@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Account · Renderblender</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.head{display:flex;align-items:center;gap:16px;margin:48px 0 8px}
+.head .av{width:56px;height:56px;border-radius:10px;font-size:22px}
+.head h1{margin:0}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.plan{border:1px solid var(--line);border-radius:10px;padding:20px 22px;background:#fff;display:flex;flex-direction:column}
+.plan.cur{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.plan .top{display:flex;justify-content:space-between;align-items:baseline}
+.plan b{font-weight:500}
+.plan .price{font-size:15px;color:var(--sub)}
+.plan ul{list-style:none;padding:0;margin:14px 0 18px;flex:1}
+.plan li{padding:6px 0 6px 22px;position:relative;font-size:15px;color:var(--sub);border-top:1px solid var(--line)}
+.plan li::before{content:'✓';position:absolute;left:0;color:var(--ink);font-size:13px}
+.plan li.plus::before{content:'+';color:var(--accent)}
+.tag{font-size:12px;color:var(--accent)}
+.stats{display:flex;gap:28px;color:var(--sub);font-size:15px;margin:0 0 8px}
+.stats b{color:var(--ink);font-weight:500}
+.row-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@media (max-width:640px){.plans{grid-template-columns:1fr}}
+</style>
+<link rel="stylesheet" href="rb-mobile.css">
+</head>
+<body>
+<nav class="rbnav" data-page="account"></nav>
+<main class="narrow">
+  <div class="head"><span id="bigAv"></span><div><h1 id="hello">Your account</h1><div class="muted" id="since"></div></div></div>
+
+  <h2>Profile</h2>
+  <form id="profile">
+    <label class="field"><span>Name</span><input id="name" type="text" autocomplete="nickname"></label>
+    <label class="field"><span>Email</span><input id="email" type="email" autocomplete="email"></label>
+    <label class="field"><span>Minecraft username</span><input id="mc" type="text" placeholder="Used for your picture and default skin" autocomplete="off" spellcheck="false"></label>
+    <div class="row-actions"><button class="btn ink" type="submit">Save profile</button></div>
+    <p class="msg" id="pmsg"></p>
+  </form>
+
+  <h2>Plan</h2>
+  <div class="plans">
+    <div class="plan cur" id="planFree">
+      <div class="top"><b>Free</b><span class="price">£0, forever</span></div>
+      <ul>
+        <li>Every world, panorama and background</li>
+        <li>Your skin, posing, armour and items</li>
+        <li>3D blocks and items, lighting, effects</li>
+        <li>Unlimited files and templates</li>
+        <li>Every size, PNG, JPG or PSD up to 4K, credit tag optional</li>
+      </ul>
+      <span class="muted" style="font-size:14px">Your current plan</span>
+    </div>
+    <div class="plan" id="planPro">
+      <div class="top"><b>Pro</b><span class="price">£4 a month</span></div>
+      <ul>
+        <li>Everything in Free</li>
+        <li class="plus">Premium templates as they're made</li>
+        <li class="plus">Early access to new worlds and features</li>
+        <li class="plus">Helps keep Renderblender free for everyone</li>
+      </ul>
+      <button class="btn" id="upgrade" type="button">Upgrade to Pro</button>
+    </div>
+  </div>
+  <p class="msg" id="planMsg"></p>
+
+  <h2>Password</h2>
+  <form id="pw">
+    <label class="field"><span>Current password</span><input id="cur" type="password" autocomplete="current-password"></label>
+    <label class="field"><span>New password</span><input id="nw" type="password" autocomplete="new-password" placeholder="At least 8 characters"></label>
+    <div class="row-actions"><button class="btn" type="submit">Change password</button></div>
+    <p class="msg" id="wmsg"></p>
+  </form>
+
+  <h2>Your data</h2>
+  <div class="stats" id="stats"></div>
+  <p class="sub" style="font-size:15px">Your account and files live in this browser, on this computer. Download a backup to keep them safe or move them.</p>
+  <div class="row-actions">
+    <button class="btn" id="backup" type="button">Download backup</button>
+    <button class="btn" id="signout" type="button">Sign out</button>
+    <button class="btn danger" id="delete" type="button">Delete account</button>
+  </div>
+</main>
+<footer class="site"><span>Renderblender, made by thankdapro. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer and credits</a></span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft® is a trademark of Mojang Studios.</span></footer>
+<script src="rb-store.js"></script>
+<script src="rb-nav.js"></script>
+<script>
+const $=s=>document.querySelector(s),msg=(id,t,ok)=>{const e=$(id);e.textContent=t;e.className='msg '+(ok?'ok':'err');};
+let me;
+async function show(){me=await RB.requireUser();$('#bigAv').innerHTML=RBNAV.avatar(me);$('#hello').textContent=me.name;$('#since').textContent='Member since '+new Date(me.created).toLocaleDateString(undefined,{month:'long',year:'numeric'});
+  $('#name').value=me.name;$('#email').value=me.email;$('#mc').value=me.mcname||'';
+  const st=await RB.storageInfo(me.id),mb=st.bytes/1048576;$('#stats').innerHTML=`<span><b>${st.files}</b> ${st.files===1?'file':'files'}</span><span><b>${st.assets}</b> uploads</span><span><b>${mb<.1?'<0.1':mb.toFixed(1)}</b> MB</span>`;}
+show();
+$('#profile').onsubmit=async e=>{e.preventDefault();try{me=await RB.updateProfile({name:$('#name').value,email:$('#email').value,mcname:$('#mc').value});msg('#pmsg','Saved.',true);show();RBNAV.refresh();}catch(x){msg('#pmsg',x.message);}};
+$('#pw').onsubmit=async e=>{e.preventDefault();try{await RB.changePassword($('#cur').value,$('#nw').value);$('#cur').value=$('#nw').value='';msg('#wmsg','Password changed.',true);}catch(x){msg('#wmsg',x.message);}};
+$('#upgrade').onclick=()=>msg('#planMsg','Payments aren’t set up yet, so nobody can be charged. When they are, this is where you’ll upgrade. Everything in Free stays free.',true);
+$('#backup').onclick=async()=>{const b=await RB.backup(me.id),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='renderblender-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);toast('Backup downloaded');};
+$('#signout').onclick=()=>{RB.signOut();location.href='index.html';};
+$('#delete').onclick=async()=>{if(!confirm('Delete your account and every file in it? This can’t be undone.'))return;if(!confirm('Really delete everything? Download a backup first if you might want it.'))return;await RB.deleteAccount();location.href='index.html';};
+</script>
+</body>
+</html>

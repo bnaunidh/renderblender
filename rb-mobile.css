@@ -1,0 +1,50 @@
+/* Renderblender: phone layout for the site pages (landing, files, account, guide, sign in, sign up).
+   Link it AFTER each page's own <style> so these win. The shared bits (nav, gutters) are in site.css.
+   The editor's phone layout is in rb-mobile.js. */
+
+/* fingers: nothing that only shows on hover */
+@media (hover:none){
+  .file .more{opacity:1;padding:6px 10px;margin:-4px -6px 0 0}
+  #cm{min-width:220px;border-radius:12px}
+  #cm button{font-size:15px;line-height:22px;padding:9px 12px}
+  .start:hover .pv{transform:none}
+}
+
+@media (max-width:640px){
+  /* ---- files ---- */
+  main.wrap{padding-top:20px}
+  .tools{margin:32px 0 14px;gap:8px}
+  .tools h1,.tools h2{flex:1 0 100%}
+  .tools input[type=search]{flex:1 0 100%;width:auto;min-width:0;padding:8px 12px;font-size:16px}
+  .tools select{flex:1;padding:9px 8px;font-size:16px}
+  .tools .btn{flex:none}
+  .strip{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
+  .file .t,.start b{font-size:14px}
+  .empty{padding:32px 16px}
+  /* ---- account ---- */
+  .head{margin:28px 0 4px;gap:12px}
+  .head h1{overflow-wrap:anywhere}
+  .plan{padding:16px}
+  .plan .top{flex-wrap:wrap;gap:2px 10px}
+  .stats{flex-wrap:wrap;gap:6px 20px}
+  .row-actions .btn{flex:1 1 auto;justify-content:center}
+  /* ---- sign in / sign up ---- */
+  body>main:not(.wrap):not(.narrow){padding-left:16px;padding-right:16px}
+  main:has(#social){padding-top:36px;padding-bottom:56px;max-width:420px}
+  .soc,form button{min-height:44px}
+  .check input{width:18px;height:18px}
+  /* ---- landing ---- */
+  section,.hero,.end{padding-left:16px;padding-right:16px}
+  .hero{padding-top:110px;padding-bottom:64px}
+  .end{padding-top:110px;padding-bottom:90px}
+  /* ---- guide ---- */
+  body>footer:not(.site){padding-left:16px;padding-right:16px;margin-top:56px}
+  .toc a{padding:9px 0}
+  pre{font-size:12px}
+  code{overflow-wrap:anywhere}
+}
+/* sign in / sign up: less air above the form on a short screen */
+@media (max-width:640px){
+  .lede+.social,.lede+#social{margin-top:0}
+}

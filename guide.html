@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide · Renderblender</title>
+<meta name="description" content="How to make a Minecraft thumbnail in Renderblender.">
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--bg:#FDFDFC;--ink:#21201C;--sub:#63635E;--mute:#8D8D86;--line:#E9E9E7;--soft:#F5F5F3;--accent:#BC4C2E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+em{font-family:Newsreader,"Iowan Old Style","EB Garamond",Georgia,serif;font-style:italic;font-size:17px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+a:hover{text-decoration-color:var(--ink)}
+header{max-width:640px;margin:0 auto;padding:56px 24px 0;display:flex;align-items:baseline;gap:20px}
+header b{font-weight:500}header b a{text-decoration:none}
+header .sp{flex:1}
+header nav a{color:var(--sub);margin-left:20px}
+header nav a.on{color:var(--ink)}
+main{max-width:640px;margin:0 auto;padding:0 24px}
+h1{font-size:16px;font-weight:500;margin:56px 0 12px}
+h2{font-size:16px;font-weight:500;margin:56px 0 12px}
+p{margin:0 0 28px}
+.toc{border-top:1px solid var(--line);margin:0 0 28px}
+.toc a{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--sub)}
+.toc a:hover{color:var(--ink)}
+.toc small{color:var(--mute);font-size:13px}
+ul{margin:0 0 28px;padding-left:20px}
+ul li{margin-bottom:6px;padding-left:4px}
+b{font-weight:500}
+code{font:13px/1 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:2px 6px}
+pre{font:13px/22px ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:12px 14px;overflow:auto;margin:0 0 28px}
+.keys{border-top:1px solid var(--line);margin-bottom:28px}
+.key{display:grid;grid-template-columns:150px 1fr;gap:16px;padding:7px 0;border-bottom:1px solid var(--line);font-size:15px}
+.key span{color:var(--sub)}
+kbd{font:13px ui-monospace,SFMono-Regular,Menlo,monospace;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 6px;background:#fff}
+.go{color:var(--ink);font-weight:500;text-decoration-color:var(--accent)}
+footer{max-width:640px;margin:80px auto 0;padding:24px 24px 56px;border-top:1px solid var(--line);font-size:14px;line-height:22px;color:var(--mute)}
+footer p{margin:0 0 6px}
+@media (max-width:560px){header{padding-top:32px}.key{grid-template-columns:1fr;gap:0}}
+</style>
+<link rel="stylesheet" href="rb-mobile.css">
+</head>
+<body>
+<nav class="rbnav" data-page="guide"></nav>
+<main>
+  <h1>Guide</h1>
+  <p>Everything you can do in the editor, in the order you'd usually do it. If you'd rather just try it, <a class="go" href="files.html">go to your files</a> and start from a template.</p>
+  <div class="toc">
+    <a href="#files">Accounts and files</a>
+    <a href="#textures">Real textures <small>one-time setup</small></a>
+    <a href="#scene">Backgrounds</a>
+    <a href="#character">Your character</a>
+    <a href="#mobs">Mobs, elytra and hurt</a>
+    <a href="#text">Text</a>
+    <a href="#assets">Blocks, items and emoji</a>
+    <a href="#canvas">The canvas</a>
+    <a href="#light">Lighting</a>
+    <a href="#export">Saving your thumbnail</a>
+    <a href="#keys">Keyboard shortcuts</a>
+    <a href="#touch">On a phone or tablet</a>
+  </div>
+
+  <h2 id="files">Accounts and files</h2>
+  <p>Make a free account and every thumbnail you make is kept in <b>Files</b>. From there, start a new file as a YouTube thumbnail, a profile picture or key art, or begin from a template like Manhunt or Day 100. Right-click a file, or use its ⋯ button, to rename, duplicate, download or delete it. Your account and files live in this browser, on this computer. Your account page has a backup button.</p>
+  <p>Every control is in one editor: pose sliders, lighting, camera lens, glow and blend modes, background blur, bloom, particles and more. Undo with ⌘Z, redo with ⌘⇧Z.</p>
+
+  <h2 id="textures">Real textures</h2>
+  <p>Out of the box the editor shows free textures from the community pack <a href="disclaimer.html#credits">Pixel Perfection</a>, so you can start right away. For the real look, Renderblender uses the textures from <em>your own</em> copy of Minecraft. Click <b>Choose your Minecraft .jar</b> and pick it:</p>
+  <ul>
+    <li><b>Mac:</b> in the file picker press <kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>G</kbd>, paste <code>~/Library/Application Support/minecraft/versions</code>, open a version folder like <code>1.21.11</code> and choose the <code>.jar</code> inside.</li>
+    <li><b>Windows:</b> go to <code>%appdata%\.minecraft\versions</code>, open a version folder and choose the <code>.jar</code>.</li>
+  </ul>
+  <p>Your browser reads the textures straight from that file. Nothing is uploaded, and it's remembered next time. You can also drop the <code>.jar</code> onto the editor.</p>
+  <p>If you run Renderblender from the folder on your own computer instead, there's a script that copies the textures, plus the title-screen panoramas, into the <code>mc</code> folder:</p>
+  <pre>python3 tools/extract.py</pre>
+  <p>It picks the newest version you've played. To choose one, add its number, like <code>python3 tools/extract.py 1.21.11</code>. Without the textures the editor still works, with the free default ones.</p>
+  <p><b>Texture packs:</b> in <b>Assets → Textures</b>, <b>Add a texture pack</b> uses a pack in every design. <b>Pack for this design only</b> saves a pack with the one design you have open, so different thumbnails can use different packs.</p>
+  <p><b>Mods:</b> choose <b>Add a mod's items and blocks</b> and pick the mod's <code>.jar</code>. Its items and blocks show up in the Assets tab under the mod's name. They stay in this browser.</p>
+
+  <h2 id="scene">Backgrounds</h2>
+  <p>Open the <b>Scene</b> tab and click a background, or drag it onto the canvas. Hover a thumbnail to see its name.</p>
+  <ul>
+    <li><b>3D worlds:</b> plains, forest, snowy, beach, sunset, night, cave and Nether. Use <b>Turn</b>, <b>Tilt</b>, <b>Zoom</b> and <b>Height</b> to frame the shot. <b>New world</b> rolls a different landscape.</li>
+    <li><b>Title screens:</b> the real Minecraft menu panoramas, which you can turn in any direction.</li>
+    <li><b>Burst:</b> pick two colours, the number of rays, the spin, where the centre sits and how much it glows.</li>
+    <li><b>Gradient:</b> add as many colours as you like and slide each one into place. Choose an angle, or make it radial.</li>
+    <li><b>Split:</b> under <b>Layout</b>, cut the frame into 2, 3 or 4 parts, each with its own background. Click a part on the canvas to choose it, drag the white lines to move the cuts, and use <b>Slant</b> for diagonal cuts.</li>
+    <li><b>Your own:</b> upload a photo and frame it with Zoom and position. A 2:1 image becomes a 360° panorama you can turn and tilt. To get the real game view, take a panorama screenshot in Minecraft and select all six <code>panorama_0</code>–<code>5</code> files together. Hover an upload and click × to delete it.</li>
+    <li><b>Your builds and worlds:</b> under <b>Your builds</b>, import a Litematica (<code>.litematic</code>), WorldEdit (<code>.schem</code>, <code>.schematic</code>) or structure (<code>.nbt</code>) file, or pick a Java world folder (1.13 or newer) to load the area around where you last stood. Walk the camera around, change the time of day, and stand your characters inside. Very big builds are trimmed to the middle 320 blocks. Nothing is uploaded.</li>
+  </ul>
+
+  <h2 id="character">Your character</h2>
+  <p>In the <b>Character</b> tab, type your Minecraft username and press <kbd>Enter</kbd>, or upload your skin file. On Bedrock? Put a dot before your gamertag, like <code>.Gamertag</code>. That works for players who have joined a Geyser server; if yours isn't found, upload the skin file instead. You can also drop a skin anywhere on the page. It goes onto the selected character, or adds one if there isn't any.</p>
+  <ul>
+    <li><b>Pose:</b> drag the orange dots on the head, hands and feet. The <b>Pose</b> sliders on the right are there for small adjustments, and the preset poses are a good place to start.</li>
+    <li><b>Armour and items:</b> choose a set of armour, and something to hold. You can also drag any item from the Assets tab onto your character.</li>
+    <li><b>Hands:</b> give your character something for each hand. Shields go in either hand. Bows, crossbows, fishing rods, clocks and compasses get a <b>Mode</b> slider for how drawn, loaded or cast they are. Move and size each item in the <b>Gear</b> section, and tick <b>Enchanted</b> for the glint.</li>
+    <li><b>Name tag:</b> type a name in the Gear section and it floats over the head at the size Minecraft uses. You can make it bigger or smaller.</li>
+    <li><b>Camera:</b> the <b>Angle</b> and <b>Height</b> sliders turn the character in 3D, and <b>Mirror</b> flips it.</li>
+    <li><b>Stand in the world:</b> on a Minecraft world background, tick <b>Stand in the world</b> in the World section. Your character moves into the 3D scene: their feet sit on the real ground, they cast a shadow, and they take the light of the spot they stand in, so they go dark in a cave and warm next to a torch. Drag them to walk across the ground (they climb onto blocks and sink into lava). The corners change their size, the top dot turns them, and the orange dots still pose them. Untick it to turn them back into a cut-out.</li>
+  </ul>
+
+  <h2 id="mobs">Mobs, elytra and the hurt tint</h2>
+  <p>Mobs are in the <b>Character</b> tab, under the poses. Click one, or drag it onto the canvas. They work with the free textures too, every biome and job included. With your own game file they get the real look; if the list is empty after loading it, pick your Minecraft .jar again.</p>
+  <ul>
+    <li><b>Turn and pose:</b> a mob turns in 3D like a character. Drag its orange dots to turn just the head, an arm, a leg, a wing or the tail. The <b>Pose</b> section has a slider for every part, plus <b>Reset pose</b> and <b>Mirror pose</b>.</li>
+    <li><b>Gear:</b> zombies, skeletons and piglins can wear armour (with trims) and hold items. Pillagers hold items. Select the mob, then pick armour or an item in the Character tab, or drag an item onto it.</li>
+    <li><b>Looks:</b> some mobs have choices in the <b>Mob</b> section: wool colour for sheep, biome and job for villagers, mood for wolves, size for slimes.</li>
+    <li><b>In the world:</b> mobs can <b>Stand in the world</b> too, right next to your character.</li>
+    <li><b>Elytra:</b> select a character and tick <b>Elytra</b> in the Gear section. <b>Spread</b> opens the wings, and <b>Wing glint</b> enchants them.</li>
+    <li><b>Hurt:</b> tick <b>Hurt</b> on a character or a mob to tint it red, like taking damage in the game.</li>
+  </ul>
+
+  <h2 id="text">Text</h2>
+  <p>Start from a style in the <b>Text</b> tab: Classic, Pop, Minecraft, Gold, Danger or Nametag. Text stays exactly as you type it. Use <b>Align</b> to line it up left, centre or right, and <b>Case</b> for all capitals. Double-click text on the canvas to edit it. Each text has an outline, 3D depth, a gradient fill and a shadow. To use your own font, click <b>Add your own font</b> and pick a <code>.ttf</code>, <code>.otf</code> or <code>.woff</code> file.</p>
+  <p><b>3D titles.</b> Pick <b>Blocks 3D</b>, <b>Gold 3D</b> or <b>Hero 3D</b>, or tick <b>3D letters</b> on any text. The letters become real blocks you can <b>Turn</b>, <b>Tilt</b> and <b>Spin</b>. Set the <b>Depth</b>, the <b>Side colour</b> and the light. It works with every font, yours too, and you can keep typing without losing the 3D look.</p>
+
+  <h2 id="assets">Blocks, items and emoji</h2>
+  <p>Click anything in the <b>Assets</b> tab, or drag it to the exact spot you want. Blocks and items come in as 3D, so you can <b>Turn</b>, <b>Tilt</b> and <b>Spin</b> them. Click <b>Make flat</b> if you'd rather have the classic flat icon. Shapes like the red arrow, circle and glow are good for pointing at things.</p>
+  <p><b>Pixel art.</b> Click <b>Draw pixel art</b> at the top of the Assets tab to draw your own item or logo, from 8 to 128 pixels wide. You get a pencil, eraser, fill, line, box and circle, Minecraft colours, and undo. Your drawings are saved with your account. Add one flat, or click <b>Make 3D</b> to get a model you can turn, just like an item.</p>
+
+  <h2 id="canvas">The canvas</h2>
+  <ul>
+    <li>Drag to move. Drag a corner to resize, and drag the dot above to rotate. A small label shows the size or angle as you go.</li>
+    <li>Things snap to the centre. Turn on <b>Grid</b> in the top bar and they snap to the grid too.</li>
+    <li>The toolbar under the selected item can lock, duplicate, move forward or back, and delete.</li>
+    <li>Right-click anything, or click with two fingers on a trackpad, to get a menu like Figma's. It has copy and paste, layer order, flip, lock, hide, and the actions for that kind of item, like Reset pose or Make 3D. Right-click empty canvas to paste, show the grid or add text.</li>
+    <li>Shift-click, or drag a box over empty canvas, to pick several things at once. Then <b>Stack</b>, <b>Fan</b>, <b>Row</b>, <b>Column</b> or <b>Tower</b> them, line them up, or space them evenly.</li>
+    <li>The <b>Layers</b> list on the right shows everything on the canvas. <b>Hide</b> takes something out of view. <b>Lock</b> stops it being clicked or moved, which is handy for a big character in the background.</li>
+  </ul>
+
+  <h2 id="light">Lighting</h2>
+  <p>Characters and 3D objects have a <b>Lighting</b> section: the direction and height of the light, its brightness and colour, and a rim light that outlines them from behind. For the whole image, open <b>Lighting &amp; colour</b> in the Scene tab. It has brightness, contrast, saturation, warmth, a vignette, and a glow spot you can colour and move.</p>
+
+  <h2 id="export">Saving your thumbnail</h2>
+  <p>Give your project a name in the top bar, then press <b>Export PNG</b>. You get a 1280 × 720 image named after your project, ready for YouTube.</p>
+  <p>Your work saves itself as you go, including your uploaded skins, images, backgrounds and fonts. It all comes back the next time you open the editor in the same browser. The word <b>Saved</b> next to the title tells you it's done.</p>
+  <p>To keep a copy, or move a project to another computer, press <b>Save</b> in the top bar. You get a <code>.renderblender</code> file with everything inside it. Press <b>Open</b>, or drop the file onto the page, to bring it back. <b>Clear</b> asks before it empties the canvas, because it can't be undone.</p>
+
+  <h2 id="keys">Keyboard shortcuts</h2>
+  <div class="keys">
+    <div class="key"><span><kbd>Delete</kbd></span>Delete the selected item</div>
+    <div class="key"><span><kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd></span>Nudge by 1 pixel. Hold <kbd>Shift</kbd> for 10.</div>
+    <div class="key"><span>Right-click</span>Open the menu for whatever is under the pointer. On a trackpad, click with two fingers.</div>
+    <div class="key"><span><kbd>⌘</kbd> <kbd>C</kbd> / <kbd>⌘</kbd> <kbd>V</kbd></span>Copy and paste</div>
+    <div class="key"><span><kbd>⌘</kbd> <kbd>D</kbd></span>Duplicate</div>
+    <div class="key"><span><kbd>]</kbd> / <kbd>[</kbd></span>Bring forward or send backward. Add <kbd>⌘</kbd> to go all the way to the front or back.</div>
+    <div class="key"><span><kbd>⇧</kbd> <kbd>H</kbd></span>Flip horizontally</div>
+    <div class="key"><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>L</kbd></span>Lock or unlock</div>
+    <div class="key"><span><kbd>⌘</kbd> <kbd>⇧</kbd> <kbd>H</kbd></span>Hide</div>
+    <div class="key"><span><kbd>⌘</kbd> <kbd>'</kbd></span>Show or hide the grid</div>
+    <div class="key"><span><kbd>Shift</kbd> + rotate</span>Rotate in 15° steps</div>
+    <div class="key"><span><kbd>⌘</kbd> <kbd>A</kbd></span>Select everything</div>
+    <div class="key"><span><kbd>Shift</kbd> + click</span>Add to, or take from, the selection</div>
+    <div class="key"><span><kbd>Esc</kbd></span>Deselect</div>
+  </div>
+
+  <h2 id="touch">On a phone or tablet</h2>
+  <p>The editor works with your fingers. The canvas sits on top and the panels are in a sheet at the bottom. Pull the sheet up or down by its handle, and use its tabs to switch between Scene, Character, Text, Assets, Layers and Design.</p>
+  <div class="keys">
+    <div class="key"><span>One finger</span>Move things, drag a corner to resize, the round handle to turn, the orange dots to pose</div>
+    <div class="key"><span>Two fingers</span>Pinch to zoom, drag to move around the canvas</div>
+    <div class="key"><span>Hold</span>Open the menu for whatever is under your finger</div>
+    <div class="key"><span>Tap twice</span>Edit a title</div>
+  </div>
+</main>
+<footer>
+  <p>Renderblender, made by thankdapro. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer and credits</a></p>
+  <p>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft® is a trademark of Mojang Studios.</p>
+</footer>
+<script src="rb-store.js"></script>
+<script src="rb-nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Renderblender</title>
+<link rel="stylesheet" href="site.css">
+<style>
+:root{--bg:#FDFDFC;--ink:#21201C;--sub:#63635E;--mute:#8D8D86;--line:#E9E9E7;--soft:#F5F5F3;--accent:#BC4C2E}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}a:hover{text-decoration-color:var(--ink)}
+header{max-width:640px;margin:0 auto;padding:56px 24px 0;display:flex;align-items:baseline}
+header b{font-weight:500}header b a{text-decoration:none}
+main{max-width:360px;margin:0 auto;padding:72px 24px 80px}
+h1{font-size:16px;font-weight:500;margin:0 0 6px}
+.lede{color:var(--sub);margin:0 0 28px}
+label{display:block;font-size:14px;color:var(--sub);margin:0 0 4px}
+input[type=text],input[type=email],input[type=password]{width:100%;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;margin:0 0 18px;outline:none;transition:border-color .12s}
+input:focus{border-color:var(--ink)}
+.check{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--sub);margin:-4px 0 22px}
+.check input{accent-color:var(--ink);width:15px;height:15px;margin:0}
+button{width:100%;font:inherit;font-weight:500;color:var(--bg);background:var(--ink);border:0;border-radius:6px;padding:9px 12px;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+.err{color:var(--accent);font-size:14px;line-height:22px;margin:0 0 16px;min-height:0}
+.err:empty{display:none}
+.alt{margin:24px 0 0;color:var(--sub);font-size:15px}
+.social{display:grid;gap:8px;margin:0 0 4px}
+.soc{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:inherit;font-size:15px;font-weight:500;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer}
+.soc:hover{border-color:#CFCFCA}
+.or{display:flex;align-items:center;gap:12px;color:var(--mute);font-size:13px;margin:18px 0}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.note{margin:40px 0 0;padding-top:16px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--mute)}
+</style>
+<link rel="stylesheet" href="rb-mobile.css">
+</head>
+<body>
+<nav class="rbnav"></nav>
+<main>
+  <h1>Sign in</h1>
+  <p class="lede">Pick up where you left off.</p>
+  <div id="social" class="social"></div>
+  <div class="or"><span>or with email</span></div>
+  <form id="f" novalidate>
+    <label for="email">Email</label>
+    <input id="email" type="email" autocomplete="username" required autofocus>
+    <label for="pw">Password</label>
+    <input id="pw" type="password" autocomplete="current-password" required>
+    <div class="check"><input id="remember" type="checkbox" checked><label for="remember" style="margin:0">Keep me signed in</label></div>
+    <p class="err" id="err" role="alert"></p>
+    <button id="go" type="submit">Sign in</button>
+  </form>
+  <p class="alt">New here? <a id="toUp" href="signup.html">Create an account</a></p>
+  <p class="note">Your account and files are kept in this browser, on this computer. Nothing is sent anywhere.</p>
+  <p class="note" style="margin-top:12px;padding-top:0;border-top:0">Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft® is a trademark of Mojang Studios. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer and credits</a></p>
+</main>
+<script src="rb-store.js"></script>
+<script src="rb-config.js"></script>
+<script>
+const next=new URLSearchParams(location.search).get('next')||'files.html',safe=/^[\w.-]+\.html(\?[\w=&%.-]*)?$/.test(next)?next:'files.html';
+document.getElementById('toUp').href='signup.html?next='+encodeURIComponent(safe);
+RB.currentUser().then(u=>{if(u)location.replace(safe);});
+document.getElementById('f').addEventListener('submit',async e=>{e.preventDefault();const err=document.getElementById('err'),go=document.getElementById('go');err.textContent='';go.disabled=true;go.textContent='Signing in…';
+  try{await RB.signIn(document.getElementById('email').value,document.getElementById('pw').value,document.getElementById('remember').checked);location.replace(safe);}
+  catch(x){err.textContent=x.message;go.disabled=false;go.textContent='Sign in';}});
+</script>
+<script src="rb-social.js"></script>
+<script src="rb-nav.js"></script>
+</body>
+</html>

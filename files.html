@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Files · Renderblender</title>
+<link rel="stylesheet" href="site.css">
+<style>
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:40px 0 18px}
+.top h1{margin:0}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.start{display:flex;flex-direction:column;gap:8px;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.start .pv{aspect-ratio:16/9;border:1px solid var(--line);border-radius:9px;background:var(--soft);display:grid;place-items:center;overflow:hidden;transition:border-color .15s,transform .15s}
+.start:hover .pv{border-color:#CFCFCA;transform:translateY(-2px)}
+.start .pv img{width:100%;height:100%;object-fit:cover;display:block}
+.start .shape{border:1.5px solid var(--mute);border-radius:3px}
+.start b{font-weight:500;font-size:15px;line-height:20px}
+.start small{color:var(--mute);font-size:13px;line-height:18px;display:block}
+.tools{display:flex;gap:10px;align-items:center;margin:56px 0 16px;flex-wrap:wrap}
+.tools h1,.tools h2{margin:0;flex:1}
+.tools input[type=search]{width:220px;padding:4px 12px;font-size:15px}
+.tools select{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:7px;padding:4px 8px;background:#fff;color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 18px}
+.file{position:relative;cursor:pointer}
+.file .pv{aspect-ratio:16/9;border:1px solid var(--line);border-radius:9px;background:var(--soft);overflow:hidden;display:grid;place-items:center;transition:border-color .15s}
+.file:hover .pv,.file.sel .pv{border-color:var(--ink)}
+.file .pv img{max-width:100%;max-height:100%;display:block}
+.file .pv .ph{color:var(--mute);font-size:13px}
+.file .meta{display:flex;align-items:flex-start;gap:8px;margin-top:8px}
+.file .meta div{flex:1;min-width:0}
+.file .t{font-weight:500;font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file .t input{width:100%;font:inherit;font-weight:500;padding:0 4px;border-radius:4px}
+.file .d{color:var(--mute);font-size:13px;line-height:18px}
+.file .more{background:none;border:0;font:inherit;font-size:18px;line-height:18px;color:var(--mute);border-radius:5px;padding:2px 6px;cursor:pointer;opacity:0}
+.file:hover .more,.file .more:focus{opacity:1}
+.file .more:hover{background:var(--soft);color:var(--ink)}
+.badge{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.empty{border:1px dashed var(--line);border-radius:10px;padding:48px 24px;text-align:center;color:var(--sub)}
+.drop{position:fixed;inset:0;background:rgba(253,253,252,.85);display:none;place-items:center;z-index:40;font-size:18px;color:var(--ink);border:2px dashed var(--ink)}
+.drop.on{display:grid}
+#cm{position:fixed;z-index:50;min-width:200px;background:#1E1E1E;color:#F5F5F5;border-radius:8px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.28);font-size:13px}
+#cm[hidden]{display:none}
+#cm button{display:flex;width:100%;justify-content:space-between;background:none;border:0;color:inherit;font:inherit;font-size:13px;line-height:18px;padding:4px 10px;border-radius:5px;text-align:left;cursor:default}
+#cm button:hover{background:#0C8CE9}#cm button.danger:hover{background:#E5484D}
+#cm .sep{height:1px;background:#383838;margin:5px 4px}
+</style>
+<link rel="stylesheet" href="rb-mobile.css">
+</head>
+<body>
+<nav class="rbnav" data-page="files"></nav>
+<main class="wrap">
+  <div class="tools" style="margin-top:0">
+    <h1 id="countH" style="margin:0">My files</h1>
+    <input type="search" id="q" placeholder="Search my files" aria-label="Search my files">
+    <select id="sort" aria-label="Sort files"><option value="updated">Last edited</option><option value="created">Newest</option><option value="title">Name</option></select>
+    <button class="btn" id="importBtn" type="button">Import</button>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <h2 style="margin-top:48px">Start something new</h2>
+  <div class="strip" id="formats"></div>
+  <h2 style="margin-top:36px">Templates</h2>
+  <div class="strip" id="templates"></div>
+</main>
+<footer class="site"><span>Renderblender, made by thankdapro. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer and credits</a></span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft® is a trademark of Mojang Studios.</span></footer>
+<input type="file" id="imp" accept=".renderblender,.json,application/json" multiple hidden>
+<div class="drop" id="drop">Drop a .renderblender file to import it</div>
+<div id="cm" hidden></div>
+<script src="rb-store.js"></script>
+<script src="rb-templates.js"></script>
+<script src="rb-nav.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let me,files=[];
+const open=(id,newTab)=>newTab?window.open('app.html?file='+id,'_blank'):location.href='app.html?file='+id;
+async function create(format,tpl){const f=RB_FORMATS[format],data=tpl?{app:'renderblender',v:2,format,...tpl.make()}:{app:'renderblender',v:2,format,bgs:[{kind:'plains',c1:'#FFD23F',c2:'#FF7A1A',img:null}],split:{n:1,cx:[.5],cy:.5,slant:0,lw:10,lc:'#FFFFFF'},layers:[],fx:{}};
+  const p=await RB.createFile(me.id,tpl?tpl.name:'Untitled '+f.name.toLowerCase(),data);p.format=format;await RB.putFile(p);open(p.id);}
+function drawStarts(){$('#formats').innerHTML='';for(const[k,f]of Object.entries(RB_FORMATS)){const r=f.w/f.h,w=r>=1?54:54*r,h=r>=1?54/r:54,b=document.createElement('button');b.className='start';
+    b.innerHTML=`<span class="pv"><span class="shape" style="width:${w}px;height:${h}px"></span></span><span><b>${esc(f.name)}</b><small>${f.note}</small></span>`;b.onclick=()=>create(k);$('#formats').append(b);}
+  $('#templates').innerHTML='';for(const t of RB_TEMPLATES){const b=document.createElement('button');b.className='start';
+    b.innerHTML=`<span class="pv"><img src="img/templates/${t.id}.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'muted',textContent:'${esc(t.name)}'}))"></span><span><b>${esc(t.name)}${t.format!=='thumb'&&t.name!==RB_FORMATS[t.format].name?`<span class="badge">${esc(RB_FORMATS[t.format].name)}</span>`:''}</b><small>${esc(t.desc)}</small></span>`;b.onclick=()=>create(t.format,t);$('#templates').append(b);}}
+function drawFiles(){const q=$('#q').value.trim().toLowerCase(),by=$('#sort').value;let list=files.filter(f=>!q||f.title.toLowerCase().includes(q));
+  list.sort((a,b)=>by==='title'?a.title.localeCompare(b.title):b[by]-a[by]);$('#countH').textContent=files.length?`My files (${files.length})`:'My files';
+  const g=$('#grid');g.innerHTML='';if(!files.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">No files yet. Pick a size or a template below to make your first thumbnail.</div>';return;}
+  if(!list.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">Nothing matches that search.</div>';return;}
+  for(const f of list){const fmt=f.format||f.data?.format||'thumb',el=document.createElement('div');el.className='file';el.tabIndex=0;el.dataset.id=f.id;
+    el.innerHTML=`<div class="pv">${f.thumb?`<img src="${f.thumb}" alt="">`:'<span class="ph">No preview yet</span>'}</div><div class="meta"><div><div class="t">${esc(f.title)}${fmt!=='thumb'?`<span class="badge">${esc(RB_FORMATS[fmt]?.name||fmt)}</span>`:''}</div><div class="d">Edited ${RB.timeAgo(f.updated)}</div></div><button class="more" title="More" aria-label="More options">⋯</button></div>`;
+    el.onclick=e=>{if(e.target.closest('.more')||e.target.closest('input'))return;open(f.id,e.metaKey||e.ctrlKey);};el.onkeydown=e=>{if(e.key==='Enter')open(f.id);};
+    el.querySelector('.more').onclick=e=>{e.stopPropagation();const r=e.target.getBoundingClientRect();menu(f,r.right-200,r.bottom+4);};
+    el.oncontextmenu=e=>{e.preventDefault();menu(f,e.clientX,e.clientY);};g.append(el);}}
+async function load(){files=await RB.listFiles(me.id);drawFiles();}
+function rename(f){const t=document.querySelector(`.file[data-id="${f.id}"] .t`);if(!t)return;const i=document.createElement('input');i.type='text';i.value=f.title;t.innerHTML='';t.append(i);i.focus();i.select();
+  const done=async ok=>{if(ok&&i.value.trim()){f.title=i.value.trim();f.updated=Date.now();if(f.data)f.data.title=f.title;await RB.putFile(f);}drawFiles();};i.onkeydown=e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false);};i.onblur=()=>done(true);}
+async function download(f){const b=await RB.packFile(f),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=RB.slug(f.title)+'.renderblender';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function menu(f,x,y){const cm=$('#cm');cm.innerHTML='';const items=[['Open',()=>open(f.id)],['Open in new tab',()=>open(f.id,true)],'-',['Rename',()=>rename(f)],['Duplicate',async()=>{await RB.duplicateFile(f.id);load();toast('Duplicated');}],['Download',()=>download(f)],'-',['Delete',async()=>{if(!confirm(`Delete “${f.title}”? This can’t be undone.`))return;await RB.deleteFile(f.id);load();toast('Deleted');},'danger']];
+  for(const it of items){if(it==='-'){cm.append(Object.assign(document.createElement('div'),{className:'sep'}));continue;}const b=document.createElement('button');b.textContent=it[0];if(it[2])b.className=it[2];b.onclick=()=>{cm.hidden=true;it[1]();};cm.append(b);}
+  cm.hidden=false;cm.style.left=Math.min(x,innerWidth-cm.offsetWidth-6)+'px';cm.style.top=Math.min(y,innerHeight-cm.offsetHeight-6)+'px';}
+addEventListener('pointerdown',e=>{if(!$('#cm').contains(e.target))$('#cm').hidden=true;},true);addEventListener('keydown',e=>{if(e.key==='Escape')$('#cm').hidden=true;});
+async function importFiles(list){let n=0;for(const f of list){try{const txt=JSON.parse(await f.text());if(txt.kind==='backup'){for(const a of txt.assets||[]){const k=a.kind==='font'?'font:'+a.fam:a.kind+':'+a.id,c={...a,blob:await(await fetch(a.blob)).blob()};if(a.faces)c.faces=await Promise.all(a.faces.map(async u=>(await fetch(u)).blob()));await RB.set(RB.assetKey(me.id,k),c);}
+      for(const p of txt.files||[]){await RB.putFile({...p,id:RB.rid(),owner:me.id});n++;}}else{await RB.importFile(me.id,f);n++;}}catch(e){toast('Couldn’t import '+f.name);}}if(n){toast(n===1?'Imported 1 file':`Imported ${n} files`);load();}}
+$('#importBtn').onclick=()=>$('#imp').click();$('#imp').onchange=e=>{importFiles([...e.target.files]);e.target.value='';};
+let dragN=0;addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){dragN++;$('#drop').classList.add('on');}});addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;$('#drop').classList.remove('on');}});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();dragN=0;$('#drop').classList.remove('on');importFiles([...e.dataTransfer.files]);});
+$('#q').oninput=drawFiles;$('#sort').onchange=drawFiles;
+(async()=>{me=await RB.requireUser();drawStarts();await load();})();
+</script>
+</body>
+</html>

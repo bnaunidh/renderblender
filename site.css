@@ -1,0 +1,51 @@
+/* Renderblender: shared look for the light site pages (files, account, guide, sign in) */
+:root{--bg:#FDFDFC;--ink:#21201C;--sub:#63635E;--mute:#8D8D86;--line:#E9E9E7;--soft:#F5F5F3;--accent:#BC4C2E}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/28px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+em{font-family:"Instrument Serif","Iowan Old Style",Georgia,serif;font-style:italic;font-size:17px}
+a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+a:hover{text-decoration-color:var(--ink)}
+/* the one navigation bar */
+.rbnav{position:sticky;top:0;z-index:20;background:rgba(253,253,252,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.rbnav .in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:22px;font-size:15px}
+.rbnav a{text-decoration:none;color:var(--sub)}
+.rbnav a:hover,.rbnav a.on{color:var(--ink)}
+.rbnav .brand{color:var(--ink);font-weight:500}
+.rbnav .sp{flex:1}
+.rbnav .who{display:flex;align-items:center;gap:8px;color:var(--ink)}
+.rbnav .go{color:var(--bg)!important;background:var(--ink);border-radius:6px;padding:4px 12px}
+.av{width:26px;height:26px;border-radius:6px;background:var(--soft);border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-weight:500;color:var(--sub);overflow:hidden;flex:none;image-rendering:pixelated}
+.av img{width:100%;height:100%;display:block;image-rendering:pixelated}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:640px;margin:0 auto;padding:0 24px}
+h1{font-size:16px;font-weight:500;margin:48px 0 4px}
+h2{font-size:16px;font-weight:500;margin:48px 0 12px}
+p{margin:0 0 28px}
+.muted{color:var(--mute)}
+.sub{color:var(--sub)}
+.btn{display:inline-flex;align-items:center;gap:6px;font:inherit;font-size:15px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:7px;padding:5px 14px;cursor:pointer;text-decoration:none}
+.btn:hover{border-color:#D3D3CE}
+.btn.ink{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.btn.danger{color:var(--accent)}
+.btn:disabled{opacity:.55;cursor:default}
+.link{background:none;border:0;padding:0;font:inherit;cursor:pointer;color:var(--sub);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}
+.link:hover{color:var(--ink);text-decoration-color:var(--ink)}
+input[type=text],input[type=email],input[type=password],input[type=search]{font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:7px;padding:6px 12px;outline:none;transition:border-color .12s}
+input:focus{border-color:var(--ink)}
+.field{display:grid;grid-template-columns:180px 1fr;gap:16px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.field:first-of-type{border-top:1px solid var(--line)}
+.field>span{color:var(--sub);font-size:15px}
+.field input{width:100%}
+.msg{font-size:14px;line-height:22px;margin:10px 0 0;min-height:22px}
+.msg.err{color:var(--accent)}.msg.ok{color:#3A7A3A}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:14px;padding:6px 14px;border-radius:6px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:60}
+#toast.on{opacity:1}
+footer.site{max-width:1080px;margin:96px auto 0;padding:24px 24px 48px;border-top:1px solid var(--line);font-size:13px;line-height:20px;color:var(--mute);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media (max-width:640px){.rbnav .in{gap:14px;font-size:14px;padding:12px 16px}.field{grid-template-columns:1fr;gap:4px}.hide-s{display:none}}
+/* phones: 16px gutters, a nav that stays on one line, inputs that don't make iOS zoom in */
+@media (max-width:640px){.wrap,.narrow{padding-left:16px;padding-right:16px}
+  .rbnav .in{gap:14px;padding:8px 16px;flex-wrap:nowrap;min-width:0}.rbnav a{white-space:nowrap;padding:6px 0}.rbnav .go{padding:6px 12px}
+  .rbnav .in:has(.go) a[href="files.html"]{display:none}
+  footer.site{margin-top:64px;padding:20px 16px 40px}.btn{padding:8px 14px}
+  input[type=text],input[type=email],input[type=password],input[type=search]{font-size:16px;padding:8px 12px}}
