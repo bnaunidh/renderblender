@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Community · Renderblender</title>
+<meta name="description" content="Templates and assets made by Renderblender players, free to use in your own thumbnails.">
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1A0F0A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renderblender">
+<meta property="og:title" content="Community · Renderblender">
+<meta property="og:description" content="Templates and assets made by Renderblender players, free to use in your own thumbnails.">
+<meta property="og:url" content="https://bnaunidh.github.io/renderblender/community.html">
+<meta property="og:image" content="https://bnaunidh.github.io/renderblender/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://bnaunidh.github.io/renderblender/community.html">
+<link rel="stylesheet" href="site.css">
+<style>
+.hero{margin:44px 0 26px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.hero h1{font-size:clamp(28px,4vw,40px);line-height:1.1;letter-spacing:-.02em;font-weight:600;margin:0 0 10px}
+.hero h1::before{display:none}
+.hero p{margin:0;color:var(--sub);max-width:560px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:0 0 20px}
+.seg{display:inline-flex;background:var(--soft);padding:3px;gap:3px;clip-path:var(--notch)}
+.seg button{border:0;background:none;font:inherit;font-size:14px;padding:4px 12px;color:var(--sub);cursor:pointer;clip-path:var(--notch)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:inset 0 -2px 0 var(--ember)}
+.bar input[type=search]{margin-left:auto;width:240px;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:8px;padding:5px 12px;background:#fff;color:var(--ink)}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:24px 18px}
+.cc{display:flex;flex-direction:column;gap:8px}
+.cc .pv{aspect-ratio:16/9;clip-path:var(--notch8);box-shadow:inset 0 0 0 1px var(--line),inset 0 -3px 0 var(--line);background:var(--soft);display:grid;place-items:center;overflow:hidden;position:relative}
+.cc.asset .pv{background:#EEEAE2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect width='8' height='8' fill='%23E6E1D7'/%3E%3Crect x='8' y='8' width='8' height='8' fill='%23E6E1D7'/%3E%3C/svg%3E")}
+.cc .pv img{width:100%;height:100%;object-fit:cover;display:block}
+.cc.asset .pv img{width:auto;height:auto;max-width:78%;max-height:78%;object-fit:contain}
+.cc .kind{position:absolute;left:8px;top:8px;font-size:11px;line-height:18px;font-weight:600;letter-spacing:.02em;padding:0 7px;background:var(--coal);color:var(--bone);clip-path:var(--notch)}
+.cc b{font-weight:500;font-size:15px;line-height:20px}
+.cc small{display:block;color:var(--mute);font-size:13px;line-height:18px}
+.cc .by{color:var(--sub)}
+.cc .acts{display:flex;gap:8px;flex-wrap:wrap}
+.cc .acts .btn{font-size:13px;padding:4px 11px}
+.empty{border:2px dashed var(--line2);padding:48px 24px;text-align:center;color:var(--sub);grid-column:1/-1}
+.how{margin:72px 0 24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how div{background:var(--soft);clip-path:var(--notch8);box-shadow:inset 0 -3px 0 var(--line2);padding:18px 18px 16px}
+.how .n{display:inline-grid;place-items:center;width:26px;height:26px;background:var(--gold);color:var(--coal);font-weight:700;font-size:13px;clip-path:var(--notch);box-shadow:inset -3px -3px 0 rgba(167,52,20,.35);margin-bottom:10px}
+.how h3{margin:0 0 4px;font-size:15px;font-weight:600}
+.how p{margin:0;font-size:14px;line-height:21px;color:var(--sub)}
+.rules{font-size:14px;line-height:22px;color:var(--sub);margin:0 0 56px}
+@media (max-width:760px){.hero{grid-template-columns:1fr}.how{grid-template-columns:1fr}.bar input[type=search]{margin-left:0;width:100%}}
+</style>
+<link rel="stylesheet" href="rb-mobile.css">
+</head>
+<body>
+<nav class="rbnav" data-page="community"></nav>
+<main class="wrap">
+  <div class="hero">
+    <div><h1>Community</h1><p>Templates and assets made by Renderblender players. Free to use in your own thumbnails. Made something good? Share it and it can show up here.</p></div>
+    <a class="btn ink" href="#share">Share yours</a>
+  </div>
+  <div class="bar">
+    <span class="seg" id="kind"><button data-k="" class="on">All</button><button data-k="template">Templates</button><button data-k="asset">Assets</button></span>
+    <input type="search" id="q" placeholder="Search the community" aria-label="Search the community">
+  </div>
+  <div class="cgrid" id="grid"><div class="empty">Loading…</div></div>
+
+  <h2 id="share" style="margin-top:72px">Share yours</h2>
+  <div class="how" style="margin-top:0">
+    <div><span class="n">1</span><h3>Make it</h3><p>Design a thumbnail in the editor. For an asset, select just the layers you want, like a sticker with text or a posed character.</p></div>
+    <div><span class="n">2</span><h3>Press Share</h3><p>Pick Template or Asset, give it a name, then press <b>Save and send to the community</b>. It's saved in your library too.</p></div>
+    <div><span class="n">3</span><h3>Drop the file in</h3><p>A file downloads and a short form opens on GitHub (a free account is needed). Drag the file in and press Submit.</p></div>
+  </div>
+  <p class="rules">Thankdapro checks every one before it goes live. Only send things you made yourself: no Minecraft textures pulled from the game, no other people's art, nothing mean or rude. Your credit name is shown with it.</p>
+</main>
+<footer class="site"><span>Renderblender, made by Thankdapro. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer and credits</a></span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft® is a trademark of Mojang Studios.</span></footer>
+<script src="rb-store.js"></script>
+<script src="rb-config.js"></script>
+<script src="rb-community.js"></script>
+<script src="rb-nav.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let items=[],kind='',me=null;
+async function needUser(){me=me||await RB.currentUser();if(!me){location.href='signin.html?next='+encodeURIComponent('community.html');throw new Error('signed out');}return me;}
+async function useIt(it,btn){btn.disabled=true;try{const P=await RBC.load(it),u=await needUser();
+    if(P.kind==='template'){const f=await RB.useTemplate(u.id,P);location.href='app.html?file='+f.id;return;}
+    await RB.addToLibrary(u.id,P,it.id);btn.textContent='Added';toast(`“${it.name}” is in your editor, under Assets › Made by you`);}
+  catch(e){if(e.message!=='signed out')toast(e.message||'Couldn’t get that one');btn.disabled=false;}}
+function draw(){const q=$('#q').value.trim().toLowerCase(),g=$('#grid');g.innerHTML='';
+  const list=items.filter(i=>(!kind||i.kind===kind)&&(!q||[i.name,i.desc,i.author,...(i.tags||[])].join(' ').toLowerCase().includes(q)));
+  if(!items.length){g.innerHTML=`<div class="empty">${RBC._err==='file'?'The community gallery loads when the site is online (it can’t load from a file on your computer).':'Nothing here yet. Be the first to <a href="#share">share one</a>.'}</div>`;return;}
+  if(!list.length){g.innerHTML='<div class="empty">Nothing matches that.</div>';return;}
+  for(const it of list){const c=document.createElement('div');c.className='cc '+it.kind;
+    c.innerHTML=`<div class="pv"><img src="${esc(it.thumb)}" alt="" loading="lazy"><span class="kind">${RBC.kindName(it.kind)}</span></div><div><b>${esc(it.name)}</b><small class="by">by ${esc(it.author||'someone')}</small>${it.desc?`<small>${esc(it.desc)}</small>`:''}</div><div class="acts"><button class="btn ink use">${it.kind==='template'?'Use this template':'Add to my assets'}</button><a class="btn" href="${esc(it.file)}" download>Download</a></div>`;
+    const b=c.querySelector('.use');b.onclick=()=>useIt(it,b);g.append(c);}}
+$('#kind').onclick=e=>{const b=e.target.closest('button');if(!b)return;kind=b.dataset.k;[...$('#kind').children].forEach(x=>x.classList.toggle('on',x===b));draw();};
+$('#q').oninput=draw;
+(async()=>{const ix=await RBC.index();items=ix.items;RBC._err=ix.error;draw();})();
+</script>
+</body>
+</html>

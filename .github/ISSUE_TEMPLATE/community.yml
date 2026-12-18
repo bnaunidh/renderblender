@@ -1,0 +1,42 @@
+name: Share a template or asset
+description: Send something you made in Renderblender to the Community gallery.
+title: "Share: "
+labels: ["community"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing! In the editor, **Share → Save and send to the community** downloaded a `.renderblender.json` file. Drag it into the box below.
+        Only send things you made yourself: no Minecraft textures taken from the game, no other people's art, nothing mean or rude. Thankdapro checks every one before it goes live.
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: Noob vs Pro split
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit as
+      description: The name shown with it in the gallery.
+    validations:
+      required: true
+  - type: textarea
+    id: about
+    attributes:
+      label: What is it for?
+  - type: textarea
+    id: file
+    attributes:
+      label: Your file
+      description: Drag the .renderblender.json file in here.
+    validations:
+      required: true
+  - type: checkboxes
+    id: ok
+    attributes:
+      label: Rules
+      options:
+        - label: I made this myself and I'm happy for anyone to use it in their thumbnails.
+          required: true

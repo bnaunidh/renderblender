@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Files · Renderblender</title>
+<link rel="icon" href="img/logo.svg" type="image/svg+xml">
+<meta name="description" content="Your Renderblender files, plus templates and community picks to start a new thumbnail from.">
+<meta name="theme-color" content="#1A0F0A">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="site.css">
+<style>
+.top{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin:40px 0 18px}
+.top h1{margin:0}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
+.start{display:flex;flex-direction:column;gap:8px;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;font:inherit;color:inherit;text-align:left}
+.start .pv{aspect-ratio:16/9;border:0;clip-path:var(--notch8);box-shadow:inset 0 0 0 1px var(--line),inset 0 -3px 0 var(--line);background:var(--soft);display:grid;place-items:center;overflow:hidden;transition:border-color .15s,transform .15s}
+.start:hover .pv{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line2),inset 0 -3px 0 var(--ember)}
+.start .pv img{width:100%;height:100%;object-fit:cover;display:block}
+.start .shape{border:1.5px solid var(--mute);border-radius:3px}
+.start b{font-weight:500;font-size:15px;line-height:20px}
+.start small{color:var(--mute);font-size:13px;line-height:18px;display:block}
+.tools{display:flex;gap:10px;align-items:center;margin:56px 0 16px;flex-wrap:wrap}
+.tools h1,.tools h2{margin:0;flex:1}
+.tools input[type=search]{width:220px;padding:4px 12px;font-size:15px}
+.tools select{font:inherit;font-size:14px;border:1px solid var(--line);border-radius:8px;padding:6px 10px;background:#fff;color:var(--ink);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:22px 18px}
+.file{position:relative;cursor:pointer}
+.file .pv{aspect-ratio:16/9;border:0;clip-path:var(--notch8);box-shadow:inset 0 0 0 1px var(--line),inset 0 -3px 0 var(--line);background:var(--soft);overflow:hidden;display:grid;place-items:center;transition:border-color .15s,transform .2s cubic-bezier(.2,.7,.2,1),box-shadow .2s}
+.file:hover .pv{transform:translateY(-2px);box-shadow:inset 0 0 0 1px var(--line2),inset 0 -3px 0 var(--ember)}
+.file.sel .pv{box-shadow:inset 0 0 0 2px var(--ember),inset 0 -4px 0 var(--ember);background:#FFF3D1}
+.file .pv img{max-width:100%;max-height:100%;display:block}
+.file .pv .ph{color:var(--mute);font-size:13px}
+.file .meta{display:flex;align-items:flex-start;gap:8px;margin-top:8px}
+.file .meta div{flex:1;min-width:0}
+.file .t{font-weight:500;font-size:15px;line-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.file .t input{width:100%;font:inherit;font-weight:500;padding:0 4px;border-radius:4px}
+.file .d{color:var(--mute);font-size:13px;line-height:18px}
+.file .more{background:none;border:0;font:inherit;font-size:18px;line-height:18px;color:var(--mute);border-radius:5px;padding:2px 6px;cursor:pointer;opacity:0}
+.file:hover .more,.file .more:focus{opacity:1}
+.file .more:hover{background:var(--soft);color:var(--ink)}
+.badge{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px}
+.empty{border:2px dashed var(--line2);border-radius:0;padding:48px 24px;text-align:center;color:var(--sub)}
+.shead{display:flex;align-items:baseline;gap:12px;margin:36px 0 0}.shead h2{margin:0 0 12px}.shead .muted,.shead a{font-size:14px;color:var(--sub)}.shead a{margin-left:auto}
+.start .by{color:var(--sub);font-size:12px}
+.start .pv{position:relative}.start .mk{position:absolute;right:6px;top:6px;width:26px;height:26px;border:0;background:rgba(26,15,10,.72);color:#fff;font:inherit;font-size:15px;line-height:20px;cursor:pointer;clip-path:var(--notch);opacity:0;transition:opacity .15s}
+.start:hover .mk,.start .mk:focus{opacity:1}
+.drop{position:fixed;inset:0;background:rgba(253,253,252,.85);display:none;place-items:center;z-index:40;font-size:18px;color:var(--ink);border:2px dashed var(--ink)}
+.drop.on{display:grid}
+#cm{position:fixed;z-index:50;min-width:200px;background:var(--coal);color:#F5F5F3;border-radius:10px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.28);font-size:13px}
+#cm[hidden]{display:none}
+#cm button{display:flex;width:100%;justify-content:space-between;background:none;border:0;color:inherit;font:inherit;font-size:13px;line-height:18px;padding:4px 10px;border-radius:5px;text-align:left;cursor:default}
+#cm button:hover{background:var(--ember)}#cm button.danger:hover{background:#E5484D}
+#cm .sep{height:1px;background:#383838;margin:5px 4px}
+</style>
+<link rel="stylesheet" href="rb-mobile.css">
+</head>
+<body>
+<nav class="rbnav" data-page="files"></nav>
+<main class="wrap">
+  <div class="tools" style="margin-top:0">
+    <h1 id="countH" style="margin:0">My files</h1>
+    <input type="search" id="q" placeholder="Search my files" aria-label="Search my files">
+    <select id="sort" aria-label="Sort files"><option value="updated">Last edited</option><option value="created">Newest</option><option value="title">Name</option></select>
+    <button class="btn" id="importBtn" type="button">Import</button>
+    <button class="btn ink" id="newBtn" type="button" title="Start a new 1280 × 720 thumbnail">+ New thumbnail</button>
+  </div>
+  <div class="grid" id="grid"></div>
+
+  <h2 style="margin-top:48px">Start something new</h2>
+  <div class="strip" id="formats"></div>
+  <div id="mineWrap" hidden><div class="shead"><h2>Your templates</h2><span class="muted">Made with Share in the editor</span></div><div class="strip" id="mineT"></div></div>
+  <h2 style="margin-top:36px">Templates</h2>
+  <div class="strip" id="templates"></div>
+  <div id="commWrap" hidden><div class="shead"><h2>From the community</h2><a href="community.html">See all</a></div><div class="strip" id="commT"></div></div>
+</main>
+<footer class="site"><span>Renderblender, made by Thankdapro. <a href="terms.html">Terms</a> · <a href="privacy.html">Privacy</a> · <a href="disclaimer.html">Disclaimer and credits</a></span><span>Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft. Minecraft® is a trademark of Mojang Studios.</span></footer>
+<input type="file" id="imp" accept=".renderblender,.json,application/json" multiple hidden>
+<div class="drop" id="drop">Drop a .renderblender file to import it (files, templates or assets)</div>
+<div id="cm" hidden></div>
+<script src="rb-store.js"></script>
+<script src="rb-config.js"></script>
+<script src="rb-community.js"></script>
+<script src="rb-templates.js"></script>
+<script src="rb-nav.js"></script>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let me,files=[];
+const open=(id,newTab)=>newTab?window.open('app.html?file='+id,'_blank'):location.href='app.html?file='+id;
+async function create(format,tpl){const f=RB_FORMATS[format],data=tpl?{app:'renderblender',v:2,format,...tpl.make()}:{app:'renderblender',v:2,format,bgs:[{kind:'plains',c1:'#FFD23F',c2:'#FF7A1A',img:null}],split:{n:1,cx:[.5],cy:.5,slant:0,lw:10,lc:'#FFFFFF'},layers:[],fx:{}};
+  const p=await RB.createFile(me.id,tpl?tpl.name:'Untitled '+f.name.toLowerCase(),data);p.format=format;await RB.putFile(p);open(p.id);}
+function drawStarts(){$('#formats').innerHTML='';for(const[k,f]of Object.entries(RB_FORMATS)){const r=f.w/f.h,w=r>=1?54:54*r,h=r>=1?54/r:54,b=document.createElement('button');b.className='start';
+    b.innerHTML=`<span class="pv"><span class="shape" style="width:${w}px;height:${h}px"></span></span><span><b>${esc(f.name)}</b><small>${f.note}</small></span>`;b.onclick=()=>create(k);$('#formats').append(b);}
+  $('#templates').innerHTML='';for(const t of RB_TEMPLATES){const b=document.createElement('button');b.className='start';
+    b.innerHTML=`<span class="pv"><img src="img/templates/${t.id}.jpg" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'muted',textContent:'${esc(t.name)}'}))"></span><span><b>${esc(t.name)}${t.format!=='thumb'&&t.name!==RB_FORMATS[t.format].name?`<span class="badge">${esc(RB_FORMATS[t.format].name)}</span>`:''}</b><small>${esc(t.desc)}</small></span>`;b.onclick=()=>create(t.format,t);$('#templates').append(b);}}
+// an untitled file shows the words on its thumbnail instead, so a page of them is easy to tell apart
+function nameOf(f){const t=String(f.title||'').trim();if(t&&!/^untitled\b/i.test(t))return t;
+  const L=((f.data&&f.data.layers)||[]).filter(l=>l&&l.type==='text'&&String(l.text||'').trim());L.sort((a,b)=>(b.size||0)-(a.size||0));
+  let w=L.length?String(L[0].text).replace(/\s+/g,' ').trim():'';if(!w)return t||'Untitled thumbnail';if(w===w.toUpperCase())w=w.charAt(0)+w.slice(1).toLowerCase();return w.length>40?w.slice(0,39)+'…':w;}
+function drawFiles(){const q=$('#q').value.trim().toLowerCase(),by=$('#sort').value;let list=files.filter(f=>!q||(f.title+' '+nameOf(f)).toLowerCase().includes(q));
+  list.sort((a,b)=>by==='title'?nameOf(a).localeCompare(nameOf(b)):b[by]-a[by]);$('#countH').textContent=files.length?`My files (${files.length})`:'My files';
+  const g=$('#grid');g.innerHTML='';if(!files.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">No files yet. Pick a size or a template below to make your first thumbnail.</div>';return;}
+  if(!list.length){g.innerHTML='<div class="empty" style="grid-column:1/-1">Nothing matches that search.</div>';return;}
+  for(const f of list){const fmt=f.format||f.data?.format||'thumb',el=document.createElement('div');el.className='file';el.tabIndex=0;el.dataset.id=f.id;
+    el.innerHTML=`<div class="pv">${f.thumb?`<img src="${f.thumb}" alt="">`:'<span class="ph">No preview yet</span>'}</div><div class="meta"><div><div class="t"${nameOf(f)!==f.title?` title="${esc(f.title)}"`:''}>${esc(nameOf(f))}${fmt!=='thumb'?`<span class="badge">${esc(RB_FORMATS[fmt]?.name||fmt)}</span>`:''}</div><div class="d">Edited ${RB.timeAgo(f.updated)}</div></div><button class="more" title="More" aria-label="More options">⋯</button></div>`;
+    el.onclick=e=>{if(e.target.closest('.more')||e.target.closest('input'))return;open(f.id,e.metaKey||e.ctrlKey);};el.onkeydown=e=>{if(e.key==='Enter')open(f.id);};
+    el.querySelector('.more').onclick=e=>{e.stopPropagation();const r=e.target.getBoundingClientRect();menu(f,r.right-200,r.bottom+4);};
+    el.oncontextmenu=e=>{e.preventDefault();menu(f,e.clientX,e.clientY);};g.append(el);}}
+async function load(){files=await RB.listFiles(me.id);drawFiles();}
+function card(img,name,small,by,onclick,more){const b=document.createElement('div');b.className='start';b.tabIndex=0;b.setAttribute('role','button');
+  b.innerHTML=`<span class="pv"><img src="${esc(img||'')}" alt="" onerror="this.remove()">${more?'<button class="mk" title="More" aria-label="More options">⋯</button>':''}</span><span><b>${esc(name)}</b>${small?`<small>${esc(small)}</small>`:''}${by?`<small class="by">by ${esc(by)}</small>`:''}</span>`;
+  b.onclick=e=>{if(e.target.closest('.mk'))return;onclick();};b.onkeydown=e=>{if(e.key==='Enter')onclick();};
+  if(more){const m=b.querySelector('.mk');m.onclick=e=>{e.stopPropagation();const r=m.getBoundingClientRect();more(r.right-200,r.bottom+4);};b.oncontextmenu=e=>{e.preventDefault();more(e.clientX,e.clientY);};}return b;}
+async function startFrom(T){try{const f=await RB.useTemplate(me.id,T);open(f.id);}catch(e){toast(e.message||'Couldn’t open that template');}}
+async function drawMine(){const list=await RB.listMine(me.id,'template'),g=$('#mineT');$('#mineWrap').hidden=!list.length;g.innerHTML='';
+  for(const T of list)g.append(card(T.thumb,T.name,T.desc,null,()=>startFrom(T),(x,y)=>showMenu([['Start a new file from it',()=>startFrom(T)],['Download',()=>RBC.download(T)],['Send to the community',()=>{RBC.submit(T);toast('The file is downloading: drag it into the form that opens');}],'-',['Delete',async()=>{if(!confirm(`Delete the template “${T.name}”? This can’t be undone.`))return;await RB.delMine(me.id,T.id);drawMine();toast('Deleted');},'danger']],x,y)));}
+async function drawComm(){const ix=await RBC.index(),list=ix.items.filter(i=>i.kind==='template').slice(0,8),g=$('#commT');$('#commWrap').hidden=!list.length;g.innerHTML='';
+  for(const it of list)g.append(card(it.thumb,it.name,it.desc,it.author,async()=>{try{toast('Getting “'+it.name+'”…');await startFrom(await RBC.load(it));}catch(e){toast(e.message);}}));}
+function rename(f){const t=document.querySelector(`.file[data-id="${f.id}"] .t`);if(!t)return;const i=document.createElement('input');i.type='text';i.value=f.title;t.innerHTML='';t.append(i);i.focus();i.select();
+  const done=async ok=>{if(ok&&i.value.trim()){f.title=i.value.trim();f.updated=Date.now();if(f.data)f.data.title=f.title;await RB.putFile(f);}drawFiles();};i.onkeydown=e=>{if(e.key==='Enter')done(true);if(e.key==='Escape')done(false);};i.onblur=()=>done(true);}
+async function download(f){const b=await RB.packFile(f),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=RB.slug(f.title)+'.renderblender';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
+function menu(f,x,y){showMenu([['Open',()=>open(f.id)],['Open in new tab',()=>open(f.id,true)],'-',['Rename',()=>rename(f)],['Duplicate',async()=>{await RB.duplicateFile(f.id);load();toast('Duplicated');}],['Download',()=>download(f)],'-',['Delete',async()=>{if(!confirm(`Delete “${nameOf(f)}”? This can’t be undone.`))return;await RB.deleteFile(f.id);load();toast('Deleted');},'danger']],x,y);}
+function showMenu(items,x,y){const cm=$('#cm');cm.innerHTML='';
+  for(const it of items){if(it==='-'){cm.append(Object.assign(document.createElement('div'),{className:'sep'}));continue;}const b=document.createElement('button');b.textContent=it[0];if(it[2])b.className=it[2];b.onclick=()=>{cm.hidden=true;it[1]();};cm.append(b);}
+  cm.hidden=false;cm.style.left=Math.min(x,innerWidth-cm.offsetWidth-6)+'px';cm.style.top=Math.min(y,innerHeight-cm.offsetHeight-6)+'px';}
+addEventListener('pointerdown',e=>{if(!$('#cm').contains(e.target))$('#cm').hidden=true;},true);addEventListener('keydown',e=>{if(e.key==='Escape')$('#cm').hidden=true;});
+async function importFiles(list){let n=0,lib=0;for(const f of list){try{const txt=JSON.parse(await f.text());if(txt.kind==='backup'){for(const a of txt.assets||[]){const k=a.kind==='font'?'font:'+a.fam:a.kind+':'+a.id,c={...a,blob:await(await fetch(a.blob)).blob()};if(a.faces)c.faces=await Promise.all(a.faces.map(async u=>(await fetch(u)).blob()));await RB.set(RB.assetKey(me.id,k),c);}
+      for(const p of txt.files||[]){await RB.putFile({...p,id:RB.rid(),owner:me.id});n++;}for(const it of txt.library||[]){await RB.putMine(me.id,{...it,id:RB.rid()});lib++;}}else{const r=await RB.importFile(me.id,f);if(r&&r.library)lib++;else n++;}}catch(e){toast('Couldn’t import '+f.name);}}if(n||lib){toast([n?(n===1?'Imported 1 file':`Imported ${n} files`):'',lib?(lib===1?'1 template or asset added to your library':`${lib} added to your library`):''].filter(Boolean).join(' · '));load();drawMine();}}
+$('#importBtn').onclick=()=>$('#imp').click();$('#imp').onchange=e=>{importFiles([...e.target.files]);e.target.value='';};
+let dragN=0;addEventListener('dragenter',e=>{if([...e.dataTransfer.types].includes('Files')){dragN++;$('#drop').classList.add('on');}});addEventListener('dragleave',()=>{if(--dragN<=0){dragN=0;$('#drop').classList.remove('on');}});
+addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{e.preventDefault();dragN=0;$('#drop').classList.remove('on');importFiles([...e.dataTransfer.files]);});
+$('#q').oninput=drawFiles;$('#sort').onchange=drawFiles;
+(async()=>{me=await RB.requireUser();drawStarts();await load();drawMine();drawComm();})();
+document.getElementById('newBtn').onclick=()=>create('thumb');
+</script>
+</body>
+</html>

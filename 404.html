@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Not found · Renderblender</title>
+<link rel="icon" href="/renderblender/img/logo.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1A0F0A">
+<meta name="robots" content="noindex">
+<style>
+:root{--bg:#110D0A;--ink:#F6F1E8;--sub:#B3AA9E;--mute:#7D7469;--gold:#FFC83D;--ember:#E8571C;--brick:#A73414;
+  --notch:polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px))}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:400 16px/28px -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;display:grid;place-items:center;padding:24px;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:44px 44px}
+main{text-align:center;max-width:520px}
+.logo{width:64px;display:block;margin:0 auto 40px;animation:bob 5s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-8px) rotate(2deg)}}
+#num{display:flex;gap:18px;justify-content:center;margin:0 0 34px}
+#num svg{height:clamp(84px,18vw,128px);width:auto;display:block;shape-rendering:crispEdges}
+#num rect{animation:drop .5s both cubic-bezier(.3,1.4,.5,1)}
+@keyframes drop{from{transform:translateY(-14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.logo,#num rect{animation:none}}
+h1{margin:0 0 8px;font-weight:300;font-size:clamp(28px,5vw,40px);letter-spacing:-.02em;line-height:1.15}
+p{margin:0 0 30px;color:var(--sub)}
+.ctas{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+a.btn{display:inline-block;color:var(--ink);text-decoration:none;padding:7px 16px 9px;background:#211A15;clip-path:var(--notch);box-shadow:inset 0 -3px 0 #2A231E;font-weight:500}
+a.btn.main{background:var(--ember);color:#fff;box-shadow:inset 0 -3px 0 var(--brick),inset 0 2px 0 rgba(255,255,255,.22)}
+a.btn:hover{filter:brightness(1.12)}
+a.btn:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="/renderblender/img/logo.svg" alt="">
+  <div id="num" role="img" aria-label="404"></div>
+  <h1>This block isn't here.</h1>
+  <p>The page you were looking for was mined, moved or never placed. Your files are safe in your browser.</p>
+  <div class="ctas"><a class="btn main" href="/renderblender/files.html">Your files</a><a class="btn" href="/renderblender/">Home</a><a class="btn" href="/renderblender/guide.html">Guide</a></div>
+</main>
+<script>
+// "404" in our own 5x7 pixel digits, each pixel a little block in the logo's colours
+const D={'4':['10010','10010','10010','11111','00010','00010','00010'],'0':['01110','10001','10011','10101','11001','10001','01110']};
+const C=['#FFC83D','#E8571C','#E8571C','#A73414'];
+document.getElementById('num').innerHTML='404'.split('').map((d,n)=>{let r='';D[d].forEach((row,y)=>[...row].forEach((b,x)=>{if(b==='1')r+=`<rect x="${x*10}" y="${y*10}" width="10" height="10" fill="${C[Math.min(3,Math.floor(y/2))]}" style="animation-delay:${(n*7+y)*30}ms"/><rect x="${x*10}" y="${y*10+8}" width="10" height="2" fill="rgba(0,0,0,.22)"/>`;}));return `<svg viewBox="0 0 50 70" aria-hidden="true">${r}</svg>`;}).join('');
+</script>
+</body>
+</html>

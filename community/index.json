@@ -1,0 +1,56 @@
+{
+ "items": [
+  {
+   "id": "close-call",
+   "kind": "asset",
+   "name": "Close call",
+   "author": "Thankdapro",
+   "desc": "A golden apple with sparkles and a big SAVED!",
+   "thumb": "community/close-call.png",
+   "file": "community/close-call.renderblender.json",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "speedrun-timer",
+   "kind": "template",
+   "name": "Speedrun timer",
+   "author": "Thankdapro",
+   "desc": "Running hero, a clock and a big time. Change the numbers to your run.",
+   "format": "thumb",
+   "thumb": "community/speedrun-timer.jpg",
+   "file": "community/speedrun-timer.renderblender.json",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "first-night",
+   "kind": "template",
+   "name": "First night",
+   "author": "Thankdapro",
+   "desc": "Armoured up at night with a big title. Swap the world, keep the mood.",
+   "format": "thumb",
+   "thumb": "community/first-night.jpg",
+   "file": "community/first-night.renderblender.json",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "diamond-haul",
+   "kind": "asset",
+   "name": "Diamond haul",
+   "author": "Thankdapro",
+   "desc": "A spinning diamond with a big +64. Swap the number for your own.",
+   "thumb": "community/diamond-haul.png",
+   "file": "community/diamond-haul.renderblender.json",
+   "added": "2026-12-16"
+  },
+  {
+   "id": "sword-reveal",
+   "kind": "asset",
+   "name": "Sword reveal",
+   "author": "Thankdapro",
+   "desc": "A golden sword on a light burst. Turn it to point at anything.",
+   "thumb": "community/sword-reveal.png",
+   "file": "community/sword-reveal.renderblender.json",
+   "added": "2026-12-16"
+  }
+ ]
+}
