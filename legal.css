@@ -1,0 +1,12 @@
+/* Renderblender: the legal pages (terms, privacy, disclaimer). Loaded after site.css. */
+.legal{padding-bottom:8px}
+.legal h1{margin-top:56px}
+.legal h2{margin:44px 0 10px;scroll-margin-top:72px}
+.legal h3{font-size:15px;font-weight:500;color:var(--sub);margin:28px 0 6px}
+.legal p{margin:0 0 16px}
+.legal ul{margin:0 0 20px;padding-left:20px}
+.legal li{margin:0 0 6px}
+.legal b{font-weight:500}
+.legal .soon{border:1px solid var(--line);background:#fff;border-radius:10px;padding:12px 14px;font-size:15px;line-height:24px;color:var(--sub)}
+.legal mark.fill{background:#FBEFD9;color:#7A4B12;border-radius:4px;padding:1px 5px;font-size:13px;letter-spacing:.02em}
+.legal .legalnav{margin:56px 0 0;color:var(--mute);font-size:14px}
